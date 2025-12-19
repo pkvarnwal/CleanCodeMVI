@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config>
+        <domain includeSubdomains="true">api.example.com</domain>
+
+        <!-- pin one or more SPKI hashes -->
+        <pin digest="SHA-256">BASE64_SPki_Hash_current</pin>
+        <pin digest="SHA-256">BASE64_SPki_Hash_backup1</pin>
+        <!-- optional: pin CA-level hash too -->
+        <pin digest="SHA-256">BASE64_SPki_Hash_ca_intermediate</pin>
+
+        <!-- set enforceOnlyIfSupported to true to avoid crashes on old platforms,
+             but be aware it weakens enforcement on very old devices -->
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
